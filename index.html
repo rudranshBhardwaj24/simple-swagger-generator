@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Swagger Generator</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        height: 100vh;
+        overflow: hidden;
+        flex-direction: row-reverse;
+      }
+      .sidebar {
+        width: 50%;
+        background-color: #272822;
+        color: #f8f8f2;
+        padding: 1rem;
+        overflow-y: auto;
+      }
+      .main {
+        width: 50%;
+        padding: 2rem;
+        overflow-y: auto;
+      }
+      .main h1,
+      .main h2 {
+        text-align: center;
+        color: #333;
+      }
+      .form-section {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+      .form-section label {
+        font-weight: bold;
+        color: #444;
+      }
+      .form-section input,
+      .form-section select,
+      .form-section textarea {
+        padding: 0.5rem;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+      }
+      .form-section button {
+        padding: 0.7rem;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: bold;
+      }
+      .form-section button:hover {
+        background-color: #0056b3;
+      }
+      #swaggerOutput {
+        white-space: pre;
+        font-family: monospace;
+      }
+      .json-actions {
+        margin-top: 1rem;
+        display: flex;
+        gap: 1rem;
+      }
+      .json-actions button {
+        background-color: #444;
+        color: #fff;
+        padding: 0.5rem 1rem;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      .json-actions button:hover {
+        background-color: #666;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sidebar">
+      <h2>Swagger JSON Output</h2>
+      <pre id="swaggerOutput"></pre>
+      <div class="json-actions">
+        <button onclick="downloadJSON()">📥 Download</button>
+        <button onclick="copyJSON()">📋 Copy</button>
+      </div>
+    </div>
+
+    <div class="main">
+      <h1>Swagger Generator (OpenAPI 3.0)</h1>
+
+      <div class="form-section">
+        <label>Path:</label>
+        <input type="text" id="path" placeholder="/users" />
+
+        <label>Method:</label>
+        <select id="method">
+          <option value="get">GET</option>
+          <option value="post">POST</option>
+          <option value="put">PUT</option>
+          <option value="delete">DELETE</option>
+        </select>
+
+        <label>Summary:</label>
+        <input
+          type="text"
+          id="summary"
+          placeholder="Summary of the operation"
+        />
+
+        <label>Parameters (comma separated, optional):</label>
+        <input
+          type="text"
+          id="parameters"
+          placeholder="id:int:true,name:string:false"
+        />
+
+        <label>Request Schema Name (optional):</label>
+        <select id="requestSchema" class="schema-dropdown">
+          <option value="">-- Select Schema --</option>
+        </select>
+
+        <label>Response Schema Name (optional):</label>
+        <select id="responseSchema" class="schema-dropdown">
+          <option value="">-- Select Schema --</option>
+        </select>
+
+        <button onclick="addPath()">➕ Add Path</button>
+      </div>
+
+      <div class="form-section">
+        <h2>Create Schema</h2>
+        <label>Schema Name:</label>
+        <input type="text" id="schemaName" placeholder="User" />
+
+        <label>Schema Properties (name:type:required - comma separated):</label>
+        <input
+          type="text"
+          id="schemaProperties"
+          placeholder="id:int:true,name:string:true,age:int:false"
+        />
+
+        <button onclick="addSchema()">🧩 Add Schema</button>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
